@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Icon Studio — AIアイコン作成（PNG / ICO）</title>
+  <title>Icon Maker — AIアイコン作成（PNG / ICO）</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -350,7 +350,7 @@
   <header>
     <div class="brand">
       <span class="brand-badge">PNG + ICO</span>
-      <span>Icon Studio（アプリ＆フォルダアイコン作成）</span>
+      <span>Icon Maker（アプリ＆フォルダアイコン作成）</span>
     </div>
     <div class="api-bar">
       <label style="margin:0;">Gemini APIキー</label>
@@ -522,10 +522,10 @@
       downloadIcoBtn: document.getElementById("downloadIcoBtn")
     };
 
-    const savedKey = localStorage.getItem("icon_studio_gemini_key");
+    const savedKey = localStorage.getItem("icon_maker_gemini_key");
     if (savedKey) els.apiKeyInput.value = savedKey;
     els.apiKeyInput.addEventListener("change", () => {
-      localStorage.setItem("icon_studio_gemini_key", els.apiKeyInput.value.trim());
+      localStorage.setItem("icon_maker_gemini_key", els.apiKeyInput.value.trim());
     });
 
     let sourceImage = null;
