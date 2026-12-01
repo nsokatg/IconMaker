@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
@@ -471,7 +471,8 @@
             <div>
               <label for="pngSizeSelect">PNG出力サイズ</label>
               <select id="pngSizeSelect">
-                <option value="512" selected>512 × 512 px（標準・推奨）</option>
+                <option value="180" selected>180 × 180 px（iPhone / iPad向け）</option>
+                <option value="512">512 × 512 px（標準・Web/PWA）</option>
                 <option value="1024">1024 × 1024 px（高精細）</option>
                 <option value="256">256 × 256 px</option>
               </select>
@@ -617,7 +618,6 @@
       const y = Math.round((size - h) / 2);
       tCtx.drawImage(sourceImage, x, y, w, h);
 
-      // ビットマップ画像で「背景透過」が選択された場合のみ白背景を透過化
       if (!isSvgSource && els.bgOptionSelect.value === "transparent") {
         const imgData = tCtx.getImageData(0, 0, size, size);
         const d = imgData.data;
@@ -637,7 +637,6 @@
       els.thumbSmall.src = dataUrl;
     }
 
-    // 1A. Gemini テキストモデルで SVG ベクターアイコンを直接生成
     els.generateSvgBtn.addEventListener("click", async () => {
       const apiKey = els.apiKeyInput.value.trim();
       const idea = els.ideaInput.value.trim();
@@ -718,7 +717,6 @@ ${idea}
       }
     });
 
-    // 1B. プロンプト案のみ相談
     els.consultBtn.addEventListener("click", async () => {
       const apiKey = els.apiKeyInput.value.trim();
       const idea = els.ideaInput.value.trim();
@@ -773,7 +771,6 @@ ${idea}
       }
     });
 
-    // 2. 画像生成専用モデル（Imagen 3 等）呼び出し
     els.generateImgBtn.addEventListener("click", async () => {
       const apiKey = els.apiKeyInput.value.trim();
       const prompt = els.promptInput.value.trim();
@@ -795,7 +792,6 @@ ${idea}
         let mimeType = "image/png";
 
         if (model.toLowerCase().startsWith("imagen")) {
-          // Imagen 3 (:predict エンドポイント)
           const res = await fetch(
             `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:predict?key=${encodeURIComponent(apiKey)}`,
             {
@@ -818,7 +814,6 @@ ${idea}
           base64Data = pred?.bytesBase64Encoded;
           mimeType = pred?.mimeType || "image/png";
         } else {
-          // その他の画像出力対応モデル（手入力時）
           const res = await fetch(
             `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
             {
@@ -861,7 +856,6 @@ ${idea}
       }
     });
 
-    // ファイル読み込み
     els.fileUploadInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -906,14 +900,15 @@ ${idea}
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    // PNG書き出し
     els.downloadPngBtn.addEventListener("click", () => {
       if (!sourceImage) return;
-      const targetSize = Number(els.pngSizeSelect.value) || 512;
+      const targetSize = Number(els.pngSizeSelect.value) || 180;
       const exportCanvas = document.createElement("canvas");
       exportCanvas.width = targetSize;
       exportCanvas.height = targetSize;
       const eCtx = exportCanvas.getContext("2d");
+      eCtx.imageSmoothingEnabled = true;
+      eCtx.imageSmoothingQuality = "high";
       eCtx.drawImage(els.mainCanvas, 0, 0, targetSize, targetSize);
 
       exportCanvas.toBlob((blob) => {
@@ -924,7 +919,6 @@ ${idea}
       }, "image/png");
     });
 
-    // PNG内包型 ICO バイナリ生成
     async function buildIcoBlob(sizes = [16, 32, 48, 256]) {
       const pngBuffers = [];
 
