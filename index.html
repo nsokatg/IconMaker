@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Icon Maker — AIアイコン作成（PNG / ICO）</title>
+  <title>Icon Studio — AIアイコン作成（PNG / ICO）</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -328,19 +328,29 @@
       display: block;
     }
 
-    .status {
+    .status-box {
+      width: 100%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
       font-size: 12px;
       color: var(--muted);
-      min-height: 18px;
-      margin-top: 8px;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
     }
 
-    .status.error {
+    .status-box.error {
+      background: #fef2f2;
+      border-color: #fecaca;
       color: #dc2626;
       font-weight: 600;
     }
 
-    .status.ok {
+    .status-box.ok {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
       color: var(--success);
       font-weight: 600;
     }
@@ -350,7 +360,7 @@
   <header>
     <div class="brand">
       <span class="brand-badge">PNG + ICO</span>
-      <span>Icon Maker（アプリ＆フォルダアイコン作成）</span>
+      <span>Icon Studio（アプリ＆フォルダアイコン作成）</span>
     </div>
     <div class="api-bar">
       <label style="margin:0;">Gemini APIキー</label>
@@ -401,14 +411,14 @@
         <div class="chat-box" id="chatBox">
           <div class="chat-msg">
             <div class="chat-role">AIアシスタント</div>
-            <strong>「AIでベクターアイコン生成（推奨・確実）」</strong>を押すと、<code>gemini-3.5-flash</code> が高精細なSVGアイコンを直接描画します（輪郭がくっきりし、透過ICOにも最適です）。イラスト調のビットマップ画像を生成したい場合は下の「2. 画像生成モデル（Imagen等）」をご利用ください。
+            <strong>「AIでベクターアイコン生成（推奨・確実）」</strong>を押すと、<code>gemini-3.5-flash</code> が高精細なSVGアイコンを直接描画して3の枠に表示します。
           </div>
         </div>
       </section>
 
       <section class="card">
         <h2>2. 画像生成モデル（Imagen等）・既存画像の読み込み</h2>
-        <label for="promptInput">画像生成プロンプト（英語推奨・編集可）</label>
+        <label for="promptInput">画像生成プロンプト（日本語・英語どちらでも可）</label>
         <textarea id="promptInput" placeholder="A clean modern square app icon featuring a stylized notebook and checkmark, centered composition, vibrant blue accent, simple silhouette, no text"></textarea>
 
         <div class="row-2">
@@ -439,14 +449,13 @@
         <div class="btn-group">
           <button type="button" class="btn-primary" id="generateImgBtn">画像生成モデルで生成</button>
         </div>
-        <div class="status" id="statusText"></div>
       </section>
     </div>
 
     <!-- 右カラム：プレビュー＆PNG / ICO ダウンロード -->
     <div>
       <section class="card">
-        <h2>3. プレビュー＆書き出し（PNG / ICO）</h2>
+        <h2>3. プレビュー・処理状況＆書き出し（PNG / ICO）</h2>
         <div class="preview-stage">
           <div class="checkerboard">
             <canvas id="mainCanvas" width="512" height="512"></canvas>
@@ -466,6 +475,8 @@
               <div>24px</div>
             </div>
           </div>
+
+          <div class="status-box" id="statusText">待機中：1または2でアイコンを作成・読み込むとプレビューに反映されます。</div>
 
           <div class="row-2" style="width:100%; margin-top:0;">
             <div>
@@ -522,10 +533,10 @@
       downloadIcoBtn: document.getElementById("downloadIcoBtn")
     };
 
-    const savedKey = localStorage.getItem("icon_maker_gemini_key");
+    const savedKey = localStorage.getItem("icon_studio_gemini_key");
     if (savedKey) els.apiKeyInput.value = savedKey;
     els.apiKeyInput.addEventListener("change", () => {
-      localStorage.setItem("icon_maker_gemini_key", els.apiKeyInput.value.trim());
+      localStorage.setItem("icon_studio_gemini_key", els.apiKeyInput.value.trim());
     });
 
     let sourceImage = null;
@@ -543,7 +554,7 @@
 
     function setStatus(msg, type = "") {
       els.statusText.textContent = msg;
-      els.statusText.className = "status " + type;
+      els.statusText.className = "status-box " + type;
     }
 
     function appendChat(role, text) {
@@ -641,16 +652,16 @@
       const apiKey = els.apiKeyInput.value.trim();
       const idea = els.ideaInput.value.trim();
       if (!idea) {
-        setStatus("作りたいアイコンのイメージを入力してください。", "error");
+        setStatus("1：作りたいアイコンのイメージを入力してください。", "error");
         return;
       }
       if (!apiKey) {
-        setStatus("Gemini APIキーを入力してください。", "error");
+        setStatus("1：Gemini APIキーを入力してください。", "error");
         return;
       }
 
       els.generateSvgBtn.disabled = true;
-      setStatus("AIがベクターアイコン（SVG）を設計・描画中...", "");
+      setStatus("1→3：AIがベクターアイコン（SVG）を設計・描画中...", "");
       appendChat("あなた（SVG生成）", idea);
 
       const model = getTextModel();
@@ -703,15 +714,15 @@ ${idea}
           isSvgSource = true;
           renderPreview();
           URL.revokeObjectURL(svgUrl);
-          setStatus("ベクターアイコンを生成しました。PNGまたはICOで保存できます。", "ok");
+          setStatus("1→3完了：ベクターアイコンを生成しました。PNGまたはICOで保存できます。", "ok");
         };
         img.onerror = () => {
           URL.revokeObjectURL(svgUrl);
-          setStatus("生成されたSVGの描画に失敗しました。再生成をお試しください。", "error");
+          setStatus("1→3エラー：生成されたSVGの描画に失敗しました。再生成をお試しください。", "error");
         };
         img.src = svgUrl;
       } catch (err) {
-        setStatus(`SVG生成エラー: ${err.message}`, "error");
+        setStatus(`1→3エラー：${err.message}`, "error");
       } finally {
         els.generateSvgBtn.disabled = false;
       }
@@ -721,16 +732,16 @@ ${idea}
       const apiKey = els.apiKeyInput.value.trim();
       const idea = els.ideaInput.value.trim();
       if (!idea) {
-        setStatus("相談したいイメージを入力してください。", "error");
+        setStatus("1：相談したいイメージを入力してください。", "error");
         return;
       }
       if (!apiKey) {
-        setStatus("Gemini APIキーを入力してください。", "error");
+        setStatus("1：Gemini APIキーを入力してください。", "error");
         return;
       }
 
       els.consultBtn.disabled = true;
-      setStatus("AIにイメージを相談中...", "");
+      setStatus("1：AIにプロンプト案を相談中...", "");
       appendChat("あなた（プロンプト相談）", idea);
 
       const model = getTextModel();
@@ -763,9 +774,9 @@ ${idea}
         if (match && match[1]) {
           els.promptInput.value = match[1].trim();
         }
-        setStatus("プロンプト案を作成しました。", "ok");
+        setStatus("1→2完了：プロンプト案を作成し、2の入力欄に反映しました。", "ok");
       } catch (err) {
-        setStatus(`相談エラー: ${err.message}`, "error");
+        setStatus(`1→2エラー：${err.message}`, "error");
       } finally {
         els.consultBtn.disabled = false;
       }
@@ -775,17 +786,17 @@ ${idea}
       const apiKey = els.apiKeyInput.value.trim();
       const prompt = els.promptInput.value.trim();
       if (!prompt) {
-        setStatus("画像生成プロンプトを入力してください。", "error");
+        setStatus("2：画像生成プロンプトを入力してください。", "error");
         return;
       }
       if (!apiKey) {
-        setStatus("Gemini APIキーを入力してください。", "error");
+        setStatus("2：Gemini APIキーを入力してください。", "error");
         return;
       }
 
       els.generateImgBtn.disabled = true;
       const model = getImageModel();
-      setStatus(`${model} で画像を生成中...`, "");
+      setStatus(`2→3：${model} で画像を生成中...`, "");
 
       try {
         let base64Data = null;
@@ -838,7 +849,7 @@ ${idea}
         }
 
         if (!base64Data) {
-          throw new Error("画像データが返されませんでした。上の「AIでベクターアイコン生成（推奨・確実）」をお試しください。");
+          throw new Error("画像データが返されませんでした。1の「AIでベクターアイコン生成」をお試しください。");
         }
 
         const img = new Image();
@@ -846,11 +857,11 @@ ${idea}
           sourceImage = img;
           isSvgSource = false;
           renderPreview();
-          setStatus("アイコン画像を生成しました。PNGまたはICOで保存できます。", "ok");
+          setStatus("2→3完了：アイコン画像を生成しました。PNGまたはICOで保存できます。", "ok");
         };
         img.src = `data:${mimeType};base64,${base64Data}`;
       } catch (err) {
-        setStatus(`画像生成エラー: ${err.message}`, "error");
+        setStatus(`2→3エラー：${err.message}`, "error");
       } finally {
         els.generateImgBtn.disabled = false;
       }
@@ -866,7 +877,7 @@ ${idea}
           sourceImage = img;
           isSvgSource = file.type === "image/svg+xml";
           renderPreview();
-          setStatus(`「${file.name}」を読み込みました。`, "ok");
+          setStatus(`2→3完了：「${file.name}」を読み込みました。`, "ok");
         };
         img.src = reader.result;
       };
@@ -875,7 +886,7 @@ ${idea}
 
     els.sampleDrawBtn.addEventListener("click", () => {
       drawBuiltInIcon(els.outputFileName.value || "AI");
-      setStatus("内蔵キャンバスで下書きを生成しました。", "ok");
+      setStatus("1→3完了：内蔵下書きを生成しました。", "ok");
     });
 
     els.paddingRange.addEventListener("input", () => {
@@ -914,7 +925,7 @@ ${idea}
       exportCanvas.toBlob((blob) => {
         if (blob) {
           triggerDownload(blob, `${getBaseName()}_${targetSize}.png`);
-          setStatus(`${getBaseName()}_${targetSize}.png を保存しました。`, "ok");
+          setStatus(`3完了：${getBaseName()}_${targetSize}.png を保存しました。`, "ok");
         }
       }, "image/png");
     });
@@ -979,9 +990,9 @@ ${idea}
       try {
         const icoBlob = await buildIcoBlob([16, 32, 48, 256]);
         triggerDownload(icoBlob, `${getBaseName()}.ico`);
-        setStatus(`${getBaseName()}.ico（16/32/48/256px内蔵）を保存しました。`, "ok");
+        setStatus(`3完了：${getBaseName()}.ico（16/32/48/256px内蔵）を保存しました。`, "ok");
       } catch (err) {
-        setStatus(`ICO作成エラー: ${err.message}`, "error");
+        setStatus(`3エラー：${err.message}`, "error");
       } finally {
         els.downloadIcoBtn.disabled = false;
       }
