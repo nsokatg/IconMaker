@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Icon Studio — AIアイコン作成（PNG / ICO）</title>
+  <title>Icon Studio — AIアイコン作成・修正（PNG / ICO）</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -78,24 +78,24 @@
     }
 
     .api-bar input[type="password"] {
-      width: 200px;
+      width: 190px;
     }
 
     .api-bar input[type="text"].model-input {
-      width: 170px;
+      width: 165px;
     }
 
     main {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 20px auto;
       padding: 0 20px 36px;
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 20px;
       align-items: start;
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 940px) {
       main {
         grid-template-columns: 1fr;
       }
@@ -120,6 +120,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--surface-alt);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
     }
 
     label {
@@ -145,13 +156,55 @@
 
     textarea {
       resize: vertical;
-      min-height: 74px;
+      min-height: 92px;
+    }
+
+    textarea.code-mode {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 12px;
+      min-height: 120px;
+      background: #f8fafc;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      flex: 1;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      cursor: pointer;
+    }
+
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
 
     .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
+      margin-top: 10px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
       margin-top: 10px;
     }
 
@@ -214,6 +267,32 @@
       filter: brightness(0.94);
     }
 
+    .drop-zone {
+      border: 2px dashed #bfd0e6;
+      background: #f8fbff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.dragover {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    .drop-zone strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 3px;
+      font-size: 13px;
+    }
+
     .chat-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -222,7 +301,7 @@
       max-height: 155px;
       overflow-y: auto;
       font-size: 13px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .chat-msg {
@@ -248,12 +327,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .checkerboard {
-      width: 256px;
-      height: 256px;
+      width: 248px;
+      height: 248px;
       border-radius: 22px;
       border: 1px solid var(--border);
       background-image:
@@ -271,8 +350,8 @@
     }
 
     #mainCanvas {
-      width: 256px;
-      height: 256px;
+      width: 248px;
+      height: 248px;
       display: block;
     }
 
@@ -355,38 +434,103 @@
       color: var(--success);
       font-weight: 600;
     }
+
+    .adjust-panel {
+      width: 100%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .adjust-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .adjust-reset {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .adjust-reset:hover {
+      color: var(--text);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 2px 0 0;
+    }
+
+    input[type="color"] {
+      width: 36px;
+      height: 26px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .inline-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text);
+      cursor: pointer;
+      margin: 0;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
       <span class="brand-badge">PNG + ICO</span>
-      <span>Icon Studio（アプリ＆フォルダアイコン作成）</span>
+      <span>Icon Studio（AIアイコン作成・ソース解析・既存画像加工）</span>
     </div>
     <div class="api-bar">
       <label style="margin:0;">Gemini APIキー</label>
       <input type="password" id="apiKeyInput" placeholder="AIza..." />
-      <label style="margin:0;">相談/SVGモデル</label>
+      <label style="margin:0;">AIモデル</label>
       <select id="modelSelect">
         <option value="gemini-3.5-flash" selected>gemini-3.5-flash</option>
         <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
-        <option value="gemini-3.5-pro">gemini-3.5-pro</option>
       </select>
       <input type="text" id="modelCustomInput" class="model-input" placeholder="手入力モデル名（任意）" />
     </div>
   </header>
 
   <main>
-    <!-- 左カラム：独立した2つの作成手段（上下配置） -->
+    <!-- 左カラム：新規生成（テキスト／プログラムソース）＆ 既存アイコン読込・AI修正 -->
     <div>
       <section class="card">
-        <h2>SVGベクターアイコン生成（AI相談・直接描画）</h2>
-        <label for="ideaInput">作りたいアプリ・フォルダのイメージ（日本語でOK）</label>
+        <h2>
+          <span>1. AIアイコン新規作成（要望・プログラムソース解析）</span>
+          <span class="badge-sub">SVGベクター描画</span>
+        </h2>
+
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" id="tabIdeaBtn">イメージ・用途から作成</button>
+          <button type="button" class="mode-tab" id="tabCodeBtn">プログラムソースから自動解析</button>
+        </div>
+
+        <label for="ideaInput" id="ideaInputLabel">作りたいアプリ・フォルダのイメージ（日本語でOK）</label>
         <textarea id="ideaInput" placeholder="例：スマホのメモ＆タスク管理アプリ用。パステルブルーと白を基調にしたシンプルなノートとチェックマークのアイコン。フォルダ用としても視認しやすいように。"></textarea>
 
         <div class="row-2">
           <div>
-            <label for="styleSelect">スタイル</label>
+            <label for="styleSelect">デザインスタイル</label>
             <select id="styleSelect">
               <option value="clean flat modern app icon, centered symbol, crisp edges, no text">フラット＆モダン（視認性重視）</option>
               <option value="soft 3D clay icon, pastel lighting, centered object, no text">ソフト3D（立体感・親しみやすい）</option>
@@ -404,55 +548,46 @@
         </div>
 
         <div class="btn-group">
-          <button type="button" class="btn-accent" id="generateSvgBtn">AIでベクターアイコン生成（推奨・確実）</button>
-          <button type="button" class="btn-secondary" id="consultBtn">プロンプト案のみ相談</button>
+          <button type="button" class="btn-primary" id="generateSvgBtn">AIでアイコン生成</button>
+          <button type="button" class="btn-secondary" id="consultBtn">デザイン案のみ相談</button>
           <button type="button" class="btn-secondary" id="sampleDrawBtn">内蔵下書き</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>2. 既存アイコンの読込 ＆ AI修正・加工</span>
+          <span class="badge-sub">画像貼付（Ctrl+V）対応</span>
+        </h2>
+
+        <div class="drop-zone" id="dropZone">
+          <strong>ここに既存アイコン画像をドロップ / クリックして選択</strong>
+          <span>または画面上で <b>Ctrl + V</b>（画像貼り付け）でも即座に読み込めます（PNG / JPG / SVG / WebP）</span>
+          <input type="file" id="fileUploadInput" accept="image/*" style="display:none;" />
+        </div>
+
+        <div style="margin-top: 12px;">
+          <label for="editInstructionInput">読み込んだアイコンへのAI修正・加工指示（日本語でOK）</label>
+          <textarea id="editInstructionInput" style="min-height: 70px;" placeholder="例：このアイコンのモチーフを活かしつつ、背景を淡いミントグリーンに変更して、右下に小さな歯車バッジを追加してください。"></textarea>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-accent" id="editWithAiBtn">読み込んだ画像をAIで修正・再構築</button>
         </div>
 
         <div class="chat-box" id="chatBox">
           <div class="chat-msg">
             <div class="chat-role">AIアシスタント</div>
-            <strong>「AIでベクターアイコン生成（推奨・確実）」</strong>を押すと、<code>gemini-3.5-flash</code> が高精細なSVGアイコンを直接描画して右側のプレビューに表示します。
+            用途の説明または<strong>プログラムのソースコード</strong>を貼り付けて「AIでアイコン生成」を押すと、内容を自動解析して高精細なSVGアイコンを描画します。既存画像を貼り付けてAIに修正指示を出すことも可能です。
           </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>画像生成（Imagen等）・既存画像読込</h2>
-        <label for="promptInput">画像生成プロンプト（日本語・英語どちらでも可）</label>
-        <textarea id="promptInput" placeholder="A clean modern square app icon featuring a stylized notebook and checkmark, centered composition, vibrant blue accent, simple silhouette, no text"></textarea>
-
-        <div class="row-2">
-          <div>
-            <label for="imageModelSelect">画像生成専用モデル</label>
-            <select id="imageModelSelect">
-              <option value="imagen-3.0-generate-002" selected>imagen-3.0-generate-002 (Imagen 3)</option>
-              <option value="imagen-3.0-fast-generate-001">imagen-3.0-fast-generate-001 (Fast)</option>
-            </select>
-          </div>
-          <div>
-            <label for="imageModelCustomInput">画像モデル手入力（任意）</label>
-            <input type="text" id="imageModelCustomInput" placeholder="例: imagen-3.0-generate-002" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div style="grid-column: 1 / -1;">
-            <label for="fileUploadInput">既存画像（PNG/JPG/SVG）を読み込み</label>
-            <input type="file" id="fileUploadInput" accept="image/*" style="padding:6px;" />
-          </div>
-        </div>
-
-        <div class="btn-group">
-          <button type="button" class="btn-primary" id="generateImgBtn">画像生成モデルで生成</button>
         </div>
       </section>
     </div>
 
-    <!-- 右カラム：プレビュー・処理状況＆書き出し -->
+    <!-- 右カラム：プレビュー・即時加工調整＆書き出し -->
     <div>
       <section class="card">
-        <h2>プレビュー・処理状況＆書き出し（PNG / ICO）</h2>
+        <h2>プレビュー・即時加工調整 ＆ 書き出し（PNG / ICO）</h2>
         <div class="preview-stage">
           <div class="checkerboard">
             <canvas id="mainCanvas" width="512" height="512"></canvas>
@@ -473,7 +608,52 @@
             </div>
           </div>
 
-          <div class="status-box" id="statusText">待機中：左側のいずれかの方法でアイコンを作成・読み込むとプレビューに反映されます。</div>
+          <div class="status-box" id="statusText">待機中：左側のフォームまたは画像貼り付けでアイコンを作成・読込できます。</div>
+
+          <!-- 即時画像加工・補正パネル（API不要） -->
+          <div class="adjust-panel">
+            <div class="adjust-title">
+              <span>即時加工・補正（リアルタイム反映）</span>
+              <button type="button" class="adjust-reset" id="resetAdjustBtn">調整リセット</button>
+            </div>
+
+            <div class="row-2" style="margin-top:0;">
+              <div>
+                <label for="paddingRange">余白調整：<span id="paddingVal">8%</span></label>
+                <input type="range" id="paddingRange" min="0" max="25" value="8" />
+              </div>
+              <div>
+                <label for="radiusRange">角丸クリップ：<span id="radiusVal">0%</span></label>
+                <input type="range" id="radiusRange" min="0" max="50" value="0" />
+              </div>
+            </div>
+
+            <div class="row-3">
+              <div>
+                <label for="hueRange">色相：<span id="hueVal">0°</span></label>
+                <input type="range" id="hueRange" min="-180" max="180" value="0" />
+              </div>
+              <div>
+                <label for="satRange">彩度：<span id="satVal">100%</span></label>
+                <input type="range" id="satRange" min="0" max="200" value="100" />
+              </div>
+              <div>
+                <label for="brightRange">明度：<span id="brightVal">100%</span></label>
+                <input type="range" id="brightRange" min="50" max="150" value="100" />
+              </div>
+            </div>
+
+            <div style="margin-top: 10px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <label class="inline-check">
+                <input type="checkbox" id="customBgCheck" />
+                <span>指定色の背景を敷く</span>
+              </label>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <input type="color" id="customBgColor" value="#e0f2fe" />
+                <span style="font-size:11px; color:var(--muted);">背景色</span>
+              </div>
+            </div>
+          </div>
 
           <div class="row-2" style="width:100%; margin-top:0;">
             <div>
@@ -491,11 +671,6 @@
             </div>
           </div>
 
-          <div style="width:100%;">
-            <label for="paddingRange">余白調整（フォルダ視認性）：<span id="paddingVal">10%</span></label>
-            <input type="range" id="paddingRange" min="0" max="25" value="10" style="width:100%;" />
-          </div>
-
           <div class="btn-group" style="width:100%; justify-content:center;">
             <button type="button" class="btn-success" id="downloadPngBtn">PNGをダウンロード（アプリ用）</button>
             <button type="button" class="btn-primary" id="downloadIcoBtn">ICOをダウンロード（フォルダ用）</button>
@@ -510,19 +685,21 @@
       apiKeyInput: document.getElementById("apiKeyInput"),
       modelSelect: document.getElementById("modelSelect"),
       modelCustomInput: document.getElementById("modelCustomInput"),
+      tabIdeaBtn: document.getElementById("tabIdeaBtn"),
+      tabCodeBtn: document.getElementById("tabCodeBtn"),
+      ideaInputLabel: document.getElementById("ideaInputLabel"),
       ideaInput: document.getElementById("ideaInput"),
       styleSelect: document.getElementById("styleSelect"),
       bgOptionSelect: document.getElementById("bgOptionSelect"),
       generateSvgBtn: document.getElementById("generateSvgBtn"),
       consultBtn: document.getElementById("consultBtn"),
       sampleDrawBtn: document.getElementById("sampleDrawBtn"),
-      chatBox: document.getElementById("chatBox"),
-      promptInput: document.getElementById("promptInput"),
-      imageModelSelect: document.getElementById("imageModelSelect"),
-      imageModelCustomInput: document.getElementById("imageModelCustomInput"),
-      outputFileName: document.getElementById("outputFileName"),
+      dropZone: document.getElementById("dropZone"),
       fileUploadInput: document.getElementById("fileUploadInput"),
-      generateImgBtn: document.getElementById("generateImgBtn"),
+      editInstructionInput: document.getElementById("editInstructionInput"),
+      editWithAiBtn: document.getElementById("editWithAiBtn"),
+      chatBox: document.getElementById("chatBox"),
+      outputFileName: document.getElementById("outputFileName"),
       statusText: document.getElementById("statusText"),
       mainCanvas: document.getElementById("mainCanvas"),
       thumbApp: document.getElementById("thumbApp"),
@@ -531,6 +708,17 @@
       pngSizeSelect: document.getElementById("pngSizeSelect"),
       paddingRange: document.getElementById("paddingRange"),
       paddingVal: document.getElementById("paddingVal"),
+      radiusRange: document.getElementById("radiusRange"),
+      radiusVal: document.getElementById("radiusVal"),
+      hueRange: document.getElementById("hueRange"),
+      hueVal: document.getElementById("hueVal"),
+      satRange: document.getElementById("satRange"),
+      satVal: document.getElementById("satVal"),
+      brightRange: document.getElementById("brightRange"),
+      brightVal: document.getElementById("brightVal"),
+      customBgCheck: document.getElementById("customBgCheck"),
+      customBgColor: document.getElementById("customBgColor"),
+      resetAdjustBtn: document.getElementById("resetAdjustBtn"),
       downloadPngBtn: document.getElementById("downloadPngBtn"),
       downloadIcoBtn: document.getElementById("downloadIcoBtn")
     };
@@ -541,17 +729,13 @@
       localStorage.setItem("icon_studio_gemini_key", els.apiKeyInput.value.trim());
     });
 
+    let inputMode = "idea"; // "idea" | "code"
     let sourceImage = null;
     let isSvgSource = false;
 
-    function getTextModel() {
+    function getModel() {
       const custom = els.modelCustomInput.value.trim();
       return custom || els.modelSelect.value;
-    }
-
-    function getImageModel() {
-      const custom = els.imageModelCustomInput.value.trim();
-      return custom || els.imageModelSelect.value;
     }
 
     function setStatus(msg, type = "") {
@@ -573,7 +757,48 @@
       els.chatBox.scrollTop = els.chatBox.scrollHeight;
     }
 
-    function drawBuiltInIcon(seedText = "APP") {
+    // 入力タブ切替（イメージ入力 / プログラムソース入力）
+    function switchInputMode(mode) {
+      inputMode = mode;
+      if (mode === "code") {
+        els.tabCodeBtn.classList.add("active");
+        els.tabIdeaBtn.classList.remove("active");
+        els.ideaInputLabel.textContent = "プログラムのソースコードを貼り付け（Python / HTML / JS / PowerShell / VBA / AHK 等）";
+        els.ideaInput.classList.add("code-mode");
+        els.ideaInput.placeholder = "ここにプログラムのソースコードを貼り付けてください。\nAIがコードの目的・処理内容・扱うデータを読み取り、最適なアイコンを自動設計・描画します。";
+      } else {
+        els.tabIdeaBtn.classList.add("active");
+        els.tabCodeBtn.classList.remove("active");
+        els.ideaInputLabel.textContent = "作りたいアプリ・フォルダのイメージ（日本語でOK）";
+        els.ideaInput.classList.remove("code-mode");
+        els.ideaInput.placeholder = "例：スマホのメモ＆タスク管理アプリ用。パステルブルーと白を基調にしたシンプルなノートとチェックマークのアイコン。フォルダ用としても視認しやすいように。";
+      }
+    }
+
+    els.tabIdeaBtn.addEventListener("click", () => switchInputMode("idea"));
+    els.tabCodeBtn.addEventListener("click", () => switchInputMode("code"));
+
+    // ソースコードっぽい入力を自動判定して補助
+    function looksLikeSourceCode(text) {
+      if (inputMode === "code") return true;
+      const codeSignals = [
+        /^\s*(import\s+|from\s+\w+\s+import|def\s+\w+|class\s+\w+)/m,
+        /^\s*(<!DOCTYPE|<html|<script|function\s+\w+|const\s+\w+|let\s+\w+)/m,
+        /^\s*(Sub\s+\w+|Function\s+\w+|Dim\s+\w+|param\s*\(|\$\w+\s*=)/m,
+        /^\s*(#Requires|Hotkey|SendInput|MsgBox)/m
+      ];
+      return text.length > 80 && codeSignals.some((rx) => rx.test(text));
+    }
+
+    // 長大ソースコードの安全トリミング（先頭・末尾の要点を保持）
+    function prepareSourceSnippet(rawText, maxChars = 14000) {
+      if (rawText.length <= maxChars) return rawText;
+      const head = rawText.slice(0, 9500);
+      const tail = rawText.slice(-4000);
+      return `${head}\n\n/* ...（中略：全${rawText.length}文字）... */\n\n${tail}`;
+    }
+
+    function drawBuiltInIcon(seedText = "AI") {
       const c = document.createElement("canvas");
       c.width = 512;
       c.height = 512;
@@ -616,6 +841,27 @@
       const padRatio = Number(els.paddingRange.value) / 100;
       const padPx = Math.round(size * padRatio);
       const drawSize = size - padPx * 2;
+      const radiusRatio = Number(els.radiusRange.value) / 100;
+      const radiusPx = Math.round(size * radiusRatio);
+
+      const hue = Number(els.hueRange.value);
+      const sat = Number(els.satRange.value);
+      const bright = Number(els.brightRange.value);
+
+      ctx.save();
+
+      // 角丸クリッピング適用
+      if (radiusPx > 0) {
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, radiusPx);
+        ctx.clip();
+      }
+
+      // 指定背景色があれば敷く
+      if (els.customBgCheck.checked) {
+        ctx.fillStyle = els.customBgColor.value;
+        ctx.fillRect(0, 0, size, size);
+      }
 
       const tempCanvas = document.createElement("canvas");
       tempCanvas.width = size;
@@ -631,7 +877,8 @@
       const y = Math.round((size - h) / 2);
       tCtx.drawImage(sourceImage, x, y, w, h);
 
-      if (!isSvgSource && els.bgOptionSelect.value === "transparent") {
+      // 非SVG画像で背景透過モードが選ばれている場合、白背景を簡易透過
+      if (!isSvgSource && els.bgOptionSelect.value === "transparent" && !els.customBgCheck.checked) {
         const imgData = tCtx.getImageData(0, 0, size, size);
         const d = imgData.data;
         for (let i = 0; i < d.length; i += 4) {
@@ -642,7 +889,10 @@
         tCtx.putImageData(imgData, 0, 0);
       }
 
+      // 色相・彩度・明度フィルタ適用
+      ctx.filter = `hue-rotate(${hue}deg) saturate(${sat}%) brightness(${bright}%)`;
       ctx.drawImage(tempCanvas, 0, 0);
+      ctx.restore();
 
       const dataUrl = els.mainCanvas.toDataURL("image/png");
       els.thumbApp.src = dataUrl;
@@ -650,28 +900,95 @@
       els.thumbSmall.src = dataUrl;
     }
 
+    function applyGeneratedSvg(svgText, successMessage) {
+      const svgBlob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+      const svgUrl = URL.createObjectURL(svgBlob);
+
+      const img = new Image();
+      img.onload = () => {
+        sourceImage = img;
+        isSvgSource = true;
+        renderPreview();
+        URL.revokeObjectURL(svgUrl);
+        setStatus(successMessage, "ok");
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(svgUrl);
+        setStatus("SVG描画エラー：生成されたSVGの描画に失敗しました。再生成をお試しください。", "error");
+      };
+      img.src = svgUrl;
+    }
+
+    async function callGemini(parts) {
+      const apiKey = els.apiKeyInput.value.trim();
+      const model = getModel();
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts }]
+          })
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || `APIエラー (${res.status})`);
+      }
+      return data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+    }
+
+    // 1. 新規作成（イメージ or プログラムソース解析）
     els.generateSvgBtn.addEventListener("click", async () => {
       const apiKey = els.apiKeyInput.value.trim();
-      const idea = els.ideaInput.value.trim();
-      if (!idea) {
-        setStatus("SVG生成：作りたいアイコンのイメージを入力してください。", "error");
+      const rawInput = els.ideaInput.value.trim();
+      if (!rawInput) {
+        setStatus("生成エラー：アイコンのイメージ、またはプログラムのソースコードを入力してください。", "error");
         return;
       }
       if (!apiKey) {
-        setStatus("SVG生成：Gemini APIキーを入力してください。", "error");
+        setStatus("生成エラー：Gemini APIキーを入力してください。", "error");
         return;
       }
 
-      els.generateSvgBtn.disabled = true;
-      setStatus("SVG生成中：AIがベクターアイコン（SVG）を設計・描画しています...", "");
-      appendChat("あなた（SVG生成）", idea);
-
-      const model = getTextModel();
+      const isCode = looksLikeSourceCode(rawInput);
+      const preparedText = isCode ? prepareSourceSnippet(rawInput) : rawInput;
       const isTransparent = els.bgOptionSelect.value === "transparent";
-      const prompt = `あなたはプロのUI/アイコンデザイナーです。以下の要望に基づき、高品質で視認性の高い512x512のSVGアイコンを1つ作成してください。
+
+      els.generateSvgBtn.disabled = true;
+      setStatus(
+        isCode
+          ? "プログラムソースを解析中：処理内容を読み取り、専用アイコンを設計・描画しています..."
+          : "AIアイコン生成中：ベクターアイコン（SVG）を設計・描画しています...",
+        ""
+      );
+
+      appendChat(
+        isCode ? "あなた（ソースコード解析）" : "あなた（新規アイコン作成）",
+        isCode ? `ソースコード（${rawInput.length}文字）からアイコン作成を依頼` : rawInput
+      );
+
+      const prompt = isCode
+        ? `あなたはプロのUI/アイコンデザイナー兼ソフトウェアエンジニアです。
+以下のプログラムソースコードを読み解き、このプログラムが「何をするツール・アプリなのか」を判断した上で、その機能や特徴が一目で直感的に伝わる512x512のSVGアイコンを1つ作成してください。
+
+【プログラムソースコード】
+\`\`\`
+${preparedText}
+\`\`\`
+
+【デザイン条件】
+- スタイル方針: ${els.styleSelect.value}
+- viewBox="0 0 512 512" を必ず指定し、width="512" height="512" とすること。
+- ${isTransparent ? "背景は完全に透明（背景の四角や塗りつぶしを置かない）にし、中央のモチーフのみをくっきり描くこと。" : "角丸（rx=\"96\"等）または全面の美しいグラデーション/単色背景を敷き、中央にシンボルをバランスよく配置すること。"}
+- プログラムのドメイン（例：画像処理、在庫管理、給与計算、ファイル転送、書籍管理、サーバー監視、自動化など）に最もふさわしい象徴的モチーフを選ぶこと。
+- 小さいサイズ（24px〜48px）に縮小しても潰れないよう、太めの線・明確なシルエット・洗練された配色にすること。
+- 最初に「プログラム内容の解析結果とアイコンのデザイン意図（日本語2〜3行）」を簡潔に書き、その後に必ず \`\`\`svg と \`\`\` で囲んだ完全な <svg>...</svg> コードを出力してください。`
+        : `あなたはプロのUI/アイコンデザイナーです。以下の要望に基づき、高品質で視認性の高い512x512のSVGアイコンを1つ作成してください。
 
 【要望】
-${idea}
+${preparedText}
 
 【デザイン条件】
 - スタイル方針: ${els.styleSelect.value}
@@ -681,197 +998,69 @@ ${idea}
 - 説明文は1〜2行の日本語のみとし、必ず \`\`\`svg と \`\`\` で囲んだ完全な <svg>...</svg> コードを出力してください。`;
 
       try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }]
-            })
-          }
-        );
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error?.message || `APIエラー (${res.status})`);
-        }
-
-        const reply =
-          data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+        const reply = await callGemini([{ text: prompt }]);
         const svgMatch = reply.match(/<svg[\s\S]*?<\/svg>/i);
         if (!svgMatch) {
-          throw new Error("AIの応答からSVGコードを取得できませんでした。表現を少し変えて再試行してください。");
+          throw new Error("AIの応答からSVGコードを取得できませんでした。もう一度お試しください。");
         }
 
         const summary = reply.replace(/```svg[\s\S]*?```/gi, "").replace(/<svg[\s\S]*?<\/svg>/gi, "").trim();
         appendChat("AIアシスタント", summary || "SVGアイコンを生成しました。");
 
-        const svgText = svgMatch[0];
-        const svgBlob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
-        const svgUrl = URL.createObjectURL(svgBlob);
-
-        const img = new Image();
-        img.onload = () => {
-          sourceImage = img;
-          isSvgSource = true;
-          renderPreview();
-          URL.revokeObjectURL(svgUrl);
-          setStatus("SVG生成完了：プレビューに反映しました。PNGまたはICOで保存できます。", "ok");
-        };
-        img.onerror = () => {
-          URL.revokeObjectURL(svgUrl);
-          setStatus("SVG描画エラー：生成されたSVGの描画に失敗しました。再生成をお試しください。", "error");
-        };
-        img.src = svgUrl;
+        applyGeneratedSvg(
+          svgMatch[0],
+          isCode
+            ? "ソース解析＆生成完了：プログラム内容をもとにアイコンを作成しました。"
+            : "アイコン生成完了：プレビューに反映しました。PNGまたはICOで保存できます。"
+        );
       } catch (err) {
-        setStatus(`SVG生成エラー：${err.message}`, "error");
+        setStatus(`生成エラー：${err.message}`, "error");
       } finally {
         els.generateSvgBtn.disabled = false;
       }
     });
 
+    // デザイン案のみ相談
     els.consultBtn.addEventListener("click", async () => {
       const apiKey = els.apiKeyInput.value.trim();
-      const idea = els.ideaInput.value.trim();
-      if (!idea) {
-        setStatus("プロンプト相談：相談したいイメージを入力してください。", "error");
+      const rawInput = els.ideaInput.value.trim();
+      if (!rawInput) {
+        setStatus("相談エラー：相談したいイメージまたはソースコードを入力してください。", "error");
         return;
       }
       if (!apiKey) {
-        setStatus("プロンプト相談：Gemini APIキーを入力してください。", "error");
+        setStatus("相談エラー：Gemini APIキーを入力してください。", "error");
         return;
       }
 
-      els.consultBtn.disabled = true;
-      setStatus("プロンプト相談中：AIにプロンプト案を問い合わせています...", "");
-      appendChat("あなた（プロンプト相談）", idea);
+      const isCode = looksLikeSourceCode(rawInput);
+      const preparedText = isCode ? prepareSourceSnippet(rawInput) : rawInput;
 
-      const model = getTextModel();
-      const systemHint = `あなたはアプリ＆フォルダアイコンのデザイナーです。
-ユーザーの要望をもとに、画像生成AI（Imagen等）に渡すための英語プロンプトを1つ作成してください。
-スタイル指定: ${els.styleSelect.value}
-背景指定: ${els.bgOptionSelect.value === "transparent" ? "isolated on a pure solid white background, centered icon, no shadows outside" : "clean modern app icon background"}
-出力は日本語で短い解説を1〜2行書き、その後に \`\`\`prompt ... \`\`\` の形式で英語プロンプトのみを提示してください。`;
+      els.consultBtn.disabled = true;
+      setStatus("AIにデザイン案を相談中...", "");
+      appendChat("あなた（デザイン案相談）", isCode ? "ソースコードからアイコン案を相談" : rawInput);
+
+      const prompt = isCode
+        ? `あなたはアプリ＆フォルダアイコンのデザイナーです。以下のプログラムソースコードの内容を解析し、このアプリに最適なアイコンのモチーフ・配色・レイアウト案を日本語で3〜4行で提案してください。\n\n\`\`\`\n${preparedText}\n\`\`\``
+        : `あなたはアプリ＆フォルダアイコンのデザイナーです。以下の要望をもとに、視認性の高いアイコンのモチーフ・配色・レイアウト案を日本語で3〜4行で提案してください。\n\n要望:\n${preparedText}`;
 
       try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `${systemHint}\n\n要望:\n${idea}` }] }]
-            })
-          }
-        );
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error?.message || `APIエラー (${res.status})`);
-        }
-        const reply =
-          data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
-        appendChat("AIアシスタント", reply);
-
-        const match = reply.match(/```prompt\s*([\s\S]*?)```/i) || reply.match(/```\s*([\s\S]*?)```/i);
-        if (match && match[1]) {
-          els.promptInput.value = match[1].trim();
-        }
-        setStatus("プロンプト相談完了：画像生成欄にプロンプト案を反映しました。", "ok");
+        const reply = await callGemini([{ text: prompt }]);
+        appendChat("AIアシスタント", reply.trim());
+        setStatus("相談完了：チャット欄にデザイン案を表示しました。", "ok");
       } catch (err) {
-        setStatus(`プロンプト相談エラー：${err.message}`, "error");
+        setStatus(`相談エラー：${err.message}`, "error");
       } finally {
         els.consultBtn.disabled = false;
       }
     });
 
-    els.generateImgBtn.addEventListener("click", async () => {
-      const apiKey = els.apiKeyInput.value.trim();
-      const prompt = els.promptInput.value.trim();
-      if (!prompt) {
-        setStatus("画像生成：プロンプトを入力してください。", "error");
+    // 2. 既存画像の読込（ファイル選択・ドロップ・クリップボード貼付）
+    function loadImageFromFile(file, sourceLabel = "") {
+      if (!file || !file.type.startsWith("image/")) {
+        setStatus("画像ファイル（PNG / JPG / SVG / WebP）を選択または貼り付けてください。", "error");
         return;
       }
-      if (!apiKey) {
-        setStatus("画像生成：Gemini APIキーを入力してください。", "error");
-        return;
-      }
-
-      els.generateImgBtn.disabled = true;
-      const model = getImageModel();
-      setStatus(`画像生成中：${model} で画像を生成しています...`, "");
-
-      try {
-        let base64Data = null;
-        let mimeType = "image/png";
-
-        if (model.toLowerCase().startsWith("imagen")) {
-          const res = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:predict?key=${encodeURIComponent(apiKey)}`,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                instances: [{ prompt }],
-                parameters: {
-                  sampleCount: 1,
-                  aspectRatio: "1:1"
-                }
-              })
-            }
-          );
-          const data = await res.json();
-          if (!res.ok) {
-            throw new Error(data.error?.message || `Imagen APIエラー (${res.status})`);
-          }
-          const pred = data.predictions?.[0];
-          base64Data = pred?.bytesBase64Encoded;
-          mimeType = pred?.mimeType || "image/png";
-        } else {
-          const res = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: prompt }] }],
-                generationConfig: {
-                  responseModalities: ["IMAGE"]
-                }
-              })
-            }
-          );
-          const data = await res.json();
-          if (!res.ok) {
-            throw new Error(data.error?.message || `APIエラー (${res.status})`);
-          }
-          const parts = data.candidates?.[0]?.content?.parts || [];
-          const inlinePart = parts.find((p) => p.inlineData && p.inlineData.data);
-          base64Data = inlinePart?.inlineData?.data;
-          mimeType = inlinePart?.inlineData?.mimeType || "image/png";
-        }
-
-        if (!base64Data) {
-          throw new Error("画像データが返されませんでした。「AIでベクターアイコン生成」もお試しください。");
-        }
-
-        const img = new Image();
-        img.onload = () => {
-          sourceImage = img;
-          isSvgSource = false;
-          renderPreview();
-          setStatus("画像生成完了：プレビューに反映しました。PNGまたはICOで保存できます。", "ok");
-        };
-        img.src = `data:${mimeType};base64,${base64Data}`;
-      } catch (err) {
-        setStatus(`画像生成エラー：${err.message}`, "error");
-      } finally {
-        els.generateImgBtn.disabled = false;
-      }
-    });
-
-    els.fileUploadInput.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
@@ -879,24 +1068,160 @@ ${idea}
           sourceImage = img;
           isSvgSource = file.type === "image/svg+xml";
           renderPreview();
-          setStatus(`画像読込完了：「${file.name}」をプレビューに反映しました。`, "ok");
+          const nameDisp = sourceLabel || file.name || "貼り付け画像";
+          setStatus(`画像読込完了：「${nameDisp}」をプレビューに反映しました。AI修正や即時加工が可能です。`, "ok");
+        };
+        img.onerror = () => {
+          setStatus("画像の読み込みに失敗しました。", "error");
         };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    els.dropZone.addEventListener("click", () => els.fileUploadInput.click());
+    els.fileUploadInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (file) loadImageFromFile(file);
+    });
+
+    els.dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      els.dropZone.classList.add("dragover");
+    });
+    els.dropZone.addEventListener("dragleave", () => {
+      els.dropZone.classList.remove("dragover");
+    });
+    els.dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      els.dropZone.classList.remove("dragover");
+      const file = e.dataTransfer?.files?.[0];
+      if (file) loadImageFromFile(file);
+    });
+
+    // 画面全体での画像ペースト（Ctrl+V）対応
+    window.addEventListener("paste", (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          const blob = item.getAsFile();
+          if (blob) {
+            e.preventDefault();
+            loadImageFromFile(blob, "クリップボード画像");
+            break;
+          }
+        }
+      }
+    });
+
+    // 読み込んだ画像をAIで修正・加工（マルチモーダル入力 → 高精細SVG再構築）
+    els.editWithAiBtn.addEventListener("click", async () => {
+      const apiKey = els.apiKeyInput.value.trim();
+      const instruction = els.editInstructionInput.value.trim();
+      if (!sourceImage) {
+        setStatus("AI修正エラー：先に既存のアイコン画像を貼り付けるか読み込んでください。", "error");
+        return;
+      }
+      if (!instruction) {
+        setStatus("AI修正エラー：どのように修正・加工したいか指示を入力してください。", "error");
+        return;
+      }
+      if (!apiKey) {
+        setStatus("AI修正エラー：Gemini APIキーを入力してください。", "error");
+        return;
+      }
+
+      els.editWithAiBtn.disabled = true;
+      setStatus("AI画像修正中：既存アイコンの特徴を読み取り、指示通りに再設計・描画しています...", "");
+      appendChat("あなた（既存アイコンAI修正）", instruction);
+
+      try {
+        // 現在のプレビューキャンバスからPNG Base64を取得してAIに渡す
+        const dataUrl = els.mainCanvas.toDataURL("image/png");
+        const base64Image = dataUrl.split(",")[1];
+        const isTransparent = els.bgOptionSelect.value === "transparent";
+
+        const prompt = `あなたはプロのUI/アイコンデザイナーです。
+添付された既存のアイコン画像をよく観察し、元のデザインの良い要素やモチーフを活かしつつ、以下の【修正・加工指示】を反映した新しい512x512のSVGアイコンを作成してください。
+
+【修正・加工指示】
+${instruction}
+
+【デザイン条件】
+- viewBox="0 0 512 512" を必ず指定し、width="512" height="512" とすること。
+- ${isTransparent ? "背景は完全に透明（背景の四角や塗りつぶしを置かない）にし、中央のモチーフのみを描くこと。" : "修正指示に背景指定があればそれに従い、特に指定がなければ元画像または調和する美しい背景・角丸で構成すること。"}
+- 小さいサイズ（24px〜48px）でもくっきり見えるよう、洗練されたベクターパス（path, rect, circle, linearGradient等）で丁寧に描画すること。
+- 最初に「変更点の説明（日本語1〜2行）」を書き、その後に必ず \`\`\`svg と \`\`\` で囲んだ完全な <svg>...</svg> コードを出力してください。`;
+
+        const reply = await callGemini([
+          { text: prompt },
+          {
+            inlineData: {
+              mimeType: "image/png",
+              data: base64Image
+            }
+          }
+        ]);
+
+        const svgMatch = reply.match(/<svg[\s\S]*?<\/svg>/i);
+        if (!svgMatch) {
+          throw new Error("AIの応答から修正後のSVGを取得できませんでした。指示表現を変えて再試行してください。");
+        }
+
+        const summary = reply.replace(/```svg[\s\S]*?```/gi, "").replace(/<svg[\s\S]*?<\/svg>/gi, "").trim();
+        appendChat("AIアシスタント", summary || "既存アイコンを修正・再構築しました。");
+
+        applyGeneratedSvg(
+          svgMatch[0],
+          "AI修正完了：既存アイコンをもとに新しいアイコンへ加工しました。"
+        );
+      } catch (err) {
+        setStatus(`AI修正エラー：${err.message}`, "error");
+      } finally {
+        els.editWithAiBtn.disabled = false;
+      }
+    });
+
+    // 即時加工スライダーのイベント連携
+    function bindSlider(rangeEl, labelEl, suffix) {
+      rangeEl.addEventListener("input", () => {
+        labelEl.textContent = `${rangeEl.value}${suffix}`;
+        renderPreview();
+      });
+    }
+
+    bindSlider(els.paddingRange, els.paddingVal, "%");
+    bindSlider(els.radiusRange, els.radiusVal, "%");
+    bindSlider(els.hueRange, els.hueVal, "°");
+    bindSlider(els.satRange, els.satVal, "%");
+    bindSlider(els.brightRange, els.brightVal, "%");
+
+    els.bgOptionSelect.addEventListener("change", renderPreview);
+    els.customBgCheck.addEventListener("change", renderPreview);
+    els.customBgColor.addEventListener("input", () => {
+      if (els.customBgCheck.checked) renderPreview();
+    });
+
+    els.resetAdjustBtn.addEventListener("click", () => {
+      els.paddingRange.value = 8;
+      els.paddingVal.textContent = "8%";
+      els.radiusRange.value = 0;
+      els.radiusVal.textContent = "0%";
+      els.hueRange.value = 0;
+      els.hueVal.textContent = "0°";
+      els.satRange.value = 100;
+      els.satVal.textContent = "100%";
+      els.brightRange.value = 100;
+      els.brightVal.textContent = "100%";
+      els.customBgCheck.checked = false;
+      renderPreview();
     });
 
     els.sampleDrawBtn.addEventListener("click", () => {
       drawBuiltInIcon(els.outputFileName.value || "AI");
       setStatus("内蔵下書き完了：仮アイコンをプレビューに反映しました。", "ok");
     });
-
-    els.paddingRange.addEventListener("input", () => {
-      els.paddingVal.textContent = `${els.paddingRange.value}%`;
-      renderPreview();
-    });
-
-    els.bgOptionSelect.addEventListener("change", renderPreview);
 
     function getBaseName() {
       return (els.outputFileName.value.trim() || "custom_icon").replace(/[\\/:*?"<>|]/g, "_");
